@@ -17,13 +17,19 @@ There is nothing to deal with. Optional Config has no opinion on how the underly
 
 This was a design choice.
 
-In generally it stems from my philosophy that methods such as [Config.getDuration](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getDuration-java.lang.String-) should conform to the JDK conventions. In which case, without passing a formatter, only ISO-8601 values (such as PnDTnHnMn.nS) should be parsable by default.
+In generally it stems from my philosophy that methods such as [Config.getDuration](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getDuration-java.lang.String-) should conform to the JDK conventions. In which case, without passing a formatter, only ISO-8601 values (such as _PnDTnHnMn.nS_) should be parsable by default.
 
-And, of course, people will always disagree about which units are used so often that they deserve their own methods, as oppose to `Duration.parse(config.getString("timeout"))`.
+Of course, people will always disagree about which units are used so often that they deserve their own methods, as oppose to just parsing the string value (e.g. `Duration.parse(config.getString("timeout"))`).
    
 ### Why doesn't Optional Config not implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
 
-I thought about this, but it would be highly prohibitive. First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves have methods to convert them to `Config` objects (such as `ConfigObject.toConfig()`), would have to wrap them in `OptionalConfig`s. Second, as discussed in the question above, either it would require to re-implement all `getXXXX` methods supported by the `Config` class, or throw a multitude of `UnsupportedOperationException`s.
+I thought about this, but it would be highly prohibitive.
+
+First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves have methods to convert them to `Config` objects (such as `ConfigObject.toConfig()`), would have to be re-implemented them in `OptionalConfig` objects instead.
+
+Second, if you go down that road, why not re-implement `ConfigFactory` as `OptionalConfigFactory` and so on.
+
+Third, as discussed in the question above, either it would require the implementation of all `getXXXX` methods supported by the `Config` class, or you'd be throwing a multitude of `UnsupportedOperationException`s.
 
 ### What about using [ConfigBeanFactory](https://lightbend.github.io/config/latest/api/com/typesafe/config/ConfigBeanFactory.html) with the [Optional](https://lightbend.github.io/config/latest/api/com/typesafe/config/Optional.html) annotation?
 
