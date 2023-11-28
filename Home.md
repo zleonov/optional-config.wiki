@@ -1,6 +1,6 @@
 Overview
 ========
-Typesafe Config is one of the more popular configuration libraries for JVM languages. The authors of Typesafe Config take an opinionated view on the handling of <a href="https://github.com/lightbend/config#how-to-handle-defaults" _target="blank">default properties</a>:
+Typesafe Config is one of the more popular configuration libraries for JVM languages. The authors of Typesafe Config take an opinionated view on the handling of <a href="https://github.com/lightbend/config#how-to-handle-defaults1" _target="blank">default properties</a>:
 
 <pre><i>Many other configuration APIs allow you to provide a default to the getter methods, like this:
 
