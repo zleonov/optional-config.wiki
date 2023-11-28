@@ -25,12 +25,26 @@ Of course, people will always disagree about which units are used so often that 
 
 I thought about this, but it would be highly prohibitive.
 
-First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves have methods to convert them to `Config` objects (such as `ConfigObject.toConfig()`), would have to be re-implemented them in `OptionalConfig` objects instead.
+First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves can be viewed as `Config` objects (such as `ConfigObject.toConfig()`), would have to be re-implemented to return `OptionalConfig` instead.
 
 Second, if you go down that road, why not re-implement `ConfigFactory` as `OptionalConfigFactory` and so on.
 
 Third, as discussed in the question above, either it would require the implementation of all `getXXXX` methods supported by the `Config` class, or you'd be throwing a multitude of `UnsupportedOperationException`s.
 
+Basically, nowhere near the right power-to-weight ratio to do this.
+
 ### What about using [ConfigBeanFactory](https://lightbend.github.io/config/latest/api/com/typesafe/config/ConfigBeanFactory.html) with the [Optional](https://lightbend.github.io/config/latest/api/com/typesafe/config/Optional.html) annotation?
 
-So this did give me pause as I started writing this library. In the end it was clear that `ConfigBeanFactory` did not provide enough functionality. For example, even though I believe there is an existing PR, it still throws an exception if a property is set to a `null` value. Which partly defeats the point of having optional values.
+So this did give me pause when I started writing this library.
+
+In the end it was clear that `ConfigBeanFactory` did not provide enough functionality.
+
+Just as an example, even though I believe there is an existing PR, it still throws an exception if a property is set to a `null` value. Which partly defeats the point of having optional values.
+
+### Did you know the Typesafe Config is no longer being maintained?
+
+Yes. Or rather, that's not exactly true. Lightbend has indicated that they consider the project feature complete, and don't plan to make further changes, save for severe bugs or required updates when new Java versions are published.
+
+There is talk about creating a [community fork](https://github.com/lightbend/config/issues/789).
+
+But this is still one of the best (imho), and widely used configuration libraries for the JVM.
