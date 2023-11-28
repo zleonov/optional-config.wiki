@@ -1,6 +1,8 @@
 Frequently Asked Questions
 ==========================
 
+- [Did you know the Typesafe Config is no longer being maintained](#Did-you-know-the-Typesafe-Config-is-no-longer-being-maintained)
+
 ### Why not simply use [Config.hasPathOrNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#hasPathOrNull-java.lang.String-) and [Config.getIsNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getIsNull-java.lang.String-)?
 
 If you used `hasPathOrNull` or `getIsNull` directly, you would have to write a good amount of boilerplate code for each _optional_ property. Chances are you'd end up making some utility methods along the way, which is how this library started.
