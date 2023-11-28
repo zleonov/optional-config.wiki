@@ -1,10 +1,10 @@
 Frequently Asked Questions
 ==========================
-- [Why not simply use `Config.hasPathOrNull` and `Config.getIsNull`?](#why-not-simply-use-confighaspathornull-and-configgetisnull)
-- [How do you deal with default values set in `reference.conf`, environmental variables, or Java system properties?](#how-do-you-deal-with-default-values-set-in-referenceconf-environmental-variables-or-java-system-properties)
-- [Why does Optional Config not implement all the `getXXXX` methods from the `Config` class? For example `getDuration`?](#why-does-optional-config-not-implement-all-the-getxxxx-methods-from-the-config-class-for-example-getduration)
-- [Why doesn't the `OptionalConfig` class implement the `Config` interface?](#why-doesnt-the-optionalconfig-class-implement-the-config-interface)
-- [What about using `ConfigBeanFactory` with the `Optional` annotation?](#what-about-using-configbeanfactory-with-the-optional-annotation)
+- [Why not simply use Config.hasPathOrNull and Config.getIsNull?](#why-not-simply-use-confighaspathornull-and-configgetisnull)
+- [How do you deal with default values set in reference.conf, environmental variables, or Java system properties?](#how-do-you-deal-with-default-values-set-in-referenceconf-environmental-variables-or-java-system-properties)
+- [Why does Optional Config not implement all the getXXXX methods from the Config class? For example getDuration?](#why-does-optional-config-not-implement-all-the-getxxxx-methods-from-the-config-class-for-example-getduration)
+- [Why doesn't the OptionalConfig class implement the Config interface?](#why-doesnt-the-optionalconfig-class-implement-the-config-interface)
+- [What about using ConfigBeanFactory with the Optional annotation?](#what-about-using-configbeanfactory-with-the-optional-annotation)
 - [Did you know Typesafe Config is no longer maintained?](#did-you-know-typesafe-config-is-no-longer-maintained)
 
 ### Why not simply use [Config.hasPathOrNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#hasPathOrNull-java.lang.String-) and [Config.getIsNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getIsNull-java.lang.String-)?
@@ -31,7 +31,7 @@ I am also not sure about the utility of such methods as opposed to just parsing 
 
 I thought about this, but it would be highly prohibitive.
 
-First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves can be viewed as `Config` objects (such as `ConfigObject.toConfig()`), would have to be decorated to return `OptionalConfig` instead.
+First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves can be viewed as `Config` objects (e.g. `ConfigObject.toConfig()`), would have to be decorated to return `OptionalConfig` instead.
 
 Second, if you go down that road, why not decorate `ConfigFactory` as `OptionalConfigFactory` and so on.
 
@@ -41,11 +41,11 @@ Basically, nowhere near the right power-to-weight ratio to do this.
 
 ### What about using [ConfigBeanFactory](https://lightbend.github.io/config/latest/api/com/typesafe/config/ConfigBeanFactory.html) with the [Optional](https://lightbend.github.io/config/latest/api/com/typesafe/config/Optional.html) annotation?
 
-So this did give me pause when I started writing this library.
+So, this did give me pause when I started writing this library.
 
 In the end it was clear that `ConfigBeanFactory` did not provide enough functionality.
 
-Just as an example, even though I believe there is an existing PR, `ConfigBeanFactory` still throws an exception if a property is set to a `null` value. Which partly defeats the point of having optional properties.
+Just as an example, `ConfigBeanFactory` still throws an exception if a property is set to a `null` (even though I believe there is an existing PR for this). Which partly defeats the point of having optional properties.
 
 ### Did you know Typesafe Config is no longer maintained?
 
