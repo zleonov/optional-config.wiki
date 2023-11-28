@@ -14,11 +14,12 @@ so you would check for null:
 
 The methods on the Config interface do NOT do this, for two major reasons:
 
-    1. If you use a config setting in two places, the default fallback value gets cut-and-pasted and typically out of sync.
-       This can result in Very Evil Bugs.
-    2. If the getter returns null (or None, in Scala) then every time you get a setting you have to write handling code
-       for null/None and that code will almost always just throw an exception. Perhaps more commonly, people
-       forget to check for null at all, so missing settings result in NullPointerException._
+    1. If you use a config setting in two places, the default fallback value gets cut-and-pasted
+       and typically out of sync. This can result in Very Evil Bugs.
+    2. If the getter returns null (or None, in Scala) then every time you get a setting you have
+       to write handling code for null/None and that code will almost always just throw an exception.
+       Perhaps more commonly, people forget to check for null at all, so missing settings result
+       in NullPointerException.
 </i></pre>
 
 While this is generally applicable to _default_ values, it does not address scenarios where properties have no defaults and are inherently _optional_.
