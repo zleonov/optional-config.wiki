@@ -1,7 +1,11 @@
 Frequently Asked Questions
 ==========================
-- [Why not simply use Config.hasPathOrNull and Config.getIsNull?](#Why-not-simply-use-Config.hasPathOrNull-and-Config.getIsNull)
-- [Did you know the Typesafe Config is no longer being maintained](#Did-you-know-the-Typesafe-Config-is-no-longer-being-maintained)
+- [Why not simply use `Config.hasPathOrNull` and `Config.getIsNull`?](#why-not-simply-use-confighaspathornull-and-configgetisnull)
+- [How do you deal with default values set in `reference.conf`, environmental variables, or Java system properties?](#how-do-you-deal-with-default-values-set-in-referenceconf-environmental-variables-or-java-system-properties)
+- [Why does Optional Config not implement all the `getXXXX` methods from the `Config` class? For example `getDuration`?](#why-does-optional-config-not-implement-all-the-getxxxx-methods-from-the-config-class-for-example-getduration)
+- [Why doesn't Optional Config implement the `Config` interface?](#why-doesnt-optional-config-implement-the-config-interface)
+- [What about using `ConfigBeanFactory` with the `Optional` annotation?](#what-about-using-configbeanfactory-with-the-optional-annotation)
+- [Did you know Typesafe Config is no longer maintained?](#did-you-know-typesafe-config-is-no-longer-maintained)
 
 ### Why not simply use [Config.hasPathOrNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#hasPathOrNull-java.lang.String-) and [Config.getIsNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getIsNull-java.lang.String-)?
 
@@ -21,7 +25,7 @@ This was a design choice.
 
 In generally it stems from my philosophy that methods such as [Config.getDuration](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getDuration-java.lang.String-) should conform to JDK conventions. In which case, without passing a formatter, only ISO-8601 values (such as _PnDTnHnMn.nS_) should be parsable by default.
 
-I also not sure about the utility of such methods as opposed to just parsing the string value. Of course, people will always disagree about which units are used so often that they deserve their own methods.
+I am also not sure about the utility of such methods as opposed to just parsing the string value. Of course, people will always disagree about which units are used so often that they deserve their own methods.
    
 ### Why doesn't Optional Config implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
 
@@ -43,7 +47,7 @@ In the end it was clear that `ConfigBeanFactory` did not provide enough function
 
 Just as an example, even though I believe there is an existing PR, `ConfigBeanFactory` still throws an exception if a property is set to a `null` value. Which partly defeats the point of having optional properties.
 
-### Did you know the Typesafe Config is no longer being maintained?
+### Did you know Typesafe Config is no longer maintained?
 
 Yes. Or rather, that's not exactly true. Lightbend has indicated that they consider the project feature complete, and don't plan to make further changes, save for severe bugs or required updates when new Java versions are published.
 
