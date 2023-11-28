@@ -3,7 +3,7 @@ Frequently Asked Questions
 - [Why not simply use `Config.hasPathOrNull` and `Config.getIsNull`?](#why-not-simply-use-confighaspathornull-and-configgetisnull)
 - [How do you deal with default values set in `reference.conf`, environmental variables, or Java system properties?](#how-do-you-deal-with-default-values-set-in-referenceconf-environmental-variables-or-java-system-properties)
 - [Why does Optional Config not implement all the `getXXXX` methods from the `Config` class? For example `getDuration`?](#why-does-optional-config-not-implement-all-the-getxxxx-methods-from-the-config-class-for-example-getduration)
-- [Why doesn't Optional Config implement the `Config` interface?](#why-doesnt-optional-config-implement-the-config-interface)
+- [Why doesn't the `OptionalConfig` class implement the `Config` interface?](#why-doesnt-the-optionalconfig-class-implement-the-config-interface)
 - [What about using `ConfigBeanFactory` with the `Optional` annotation?](#what-about-using-configbeanfactory-with-the-optional-annotation)
 - [Did you know Typesafe Config is no longer maintained?](#did-you-know-typesafe-config-is-no-longer-maintained)
 
@@ -27,7 +27,7 @@ In generally it stems from my philosophy that methods such as [Config.getDuratio
 
 I am also not sure about the utility of such methods as opposed to just parsing the string value. Of course, people will always disagree about which units are used so often that they deserve their own methods.
    
-### Why doesn't Optional Config implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
+### Why doesn't the `OptionalConfig` class implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
 
 I thought about this, but it would be highly prohibitive.
 
