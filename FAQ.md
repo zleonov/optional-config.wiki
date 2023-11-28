@@ -17,9 +17,9 @@ There is nothing to deal with. Optional Config has no opinion on how the underly
 
 This was a design choice.
 
-In generally it stems from my philosophy that methods such as [Config.getDuration](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getDuration-java.lang.String-) should conform to the JDK conventions. In which case, without passing a formatter, only ISO-8601 values (such as _PnDTnHnMn.nS_) should be parsable by default.
+In generally it stems from my philosophy that methods such as [Config.getDuration](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getDuration-java.lang.String-) should conform to JDK conventions. In which case, without passing a formatter, only ISO-8601 values (such as _PnDTnHnMn.nS_) should be parsable by default.
 
-Of course, people will always disagree about which units are used so often that they deserve their own methods, as oppose to just parsing the string value (e.g. `Duration.parse(config.getString("timeout"))`).
+I also not sure about the utility of such methods as opposed to just parsing the string value: `Duration.parse(config.getString("timeout"))`. Yes, of course, people will always disagree about which units are used so often that they deserve their own methods.
    
 ### Why doesn't Optional Config not implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
 
