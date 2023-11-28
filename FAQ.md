@@ -25,9 +25,9 @@ I also not sure about the utility of such methods as opposed to just parsing the
 
 I thought about this, but it would be highly prohibitive.
 
-First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves can be viewed as `Config` objects (such as `ConfigObject.toConfig()`), would have to be re-implemented to return `OptionalConfig` instead.
+First of all, it would be a lot of effort to implement correctly, while offering little practical utility. All methods that return `Config` objects, and all methods that return objects which themselves can be viewed as `Config` objects (such as `ConfigObject.toConfig()`), would have to be decorated to return `OptionalConfig` instead.
 
-Second, if you go down that road, why not re-implement `ConfigFactory` as `OptionalConfigFactory` and so on.
+Second, if you go down that road, why not decorate `ConfigFactory` as `OptionalConfigFactory` and so on.
 
 Third, as discussed in the question above, either it would require the implementation of all `getXXXX` methods supported by the `Config` class, or you'd be throwing a multitude of `UnsupportedOperationException`s.
 
