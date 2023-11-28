@@ -43,7 +43,7 @@ Basically, nowhere near the right power-to-weight ratio to do this.
 
 So, this did give me pause when I started writing this library. In the end it was clear that using `ConfigBeanFactory` did not provide enough functionality.
 
-As an example, (even though I believe there is an existing PR for this) `ConfigBeanFactory` still throws an exception if a property is set to a `null`. Which partly defeats the point of having optional properties.
+As an example, `ConfigBeanFactory` (even though I believe there is an existing PR for this) still throws an exception if a property is set to a `null`. Which partly defeats the point of having optional properties.
 
 ### Did you know Typesafe Config is no longer maintained?
 
