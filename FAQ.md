@@ -1,7 +1,7 @@
 Frequently Asked Questions
 ==========================
 
-### Why simply not use `[Config.hasPathOrNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#hasPathOrNull-java.lang.String-)` and `[Config.getIsNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getIsNull-java.lang.String-)`?
+### Why simply not use [Config.hasPathOrNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#hasPathOrNull-java.lang.String-) and [Config.getIsNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getIsNull-java.lang.String-)?
 
 If you used `hasPathOrNull` or `getIsNull` directly, you would have to write a good amount of boilerplate code for each _optional_ property. Chances are you'd end up making some utility methods along the way, which is how this library started. Even then, you'd quickly realize the helper methods don't easily handle more complex cases (e.g. `null` elements inside a list).
 So basically why not just do it right?
