@@ -13,9 +13,13 @@ So basically why not just do it right?
 
 There is nothing to deal with. Optional Config has no opinion on how the underlying [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) resolves its properties.
 
-### Why does Optional Config not implement all the getXXXX methods from the `Config` class? For example `getDuration`?
+### Why does Optional Config not implement all the `getXXXX` methods from the `Config` class? For example `getDuration`?
 
-This was a design choice. In generally it stems from my philosophy that methods such as [Config.getDuration](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getDuration-java.lang.String-) should conform to the JDK conventions. In which case, without passing a formatter, only ISO-8601 values (such as PnDTnHnMn.nS) should be parsable by default. And, of course, people will always disagree about which units are used so often that they deserve their own methods, as oppose to `Duration.parse(config.getString("timeout"))`.
+This was a design choice.
+
+In generally it stems from my philosophy that methods such as [Config.getDuration](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getDuration-java.lang.String-) should conform to the JDK conventions. In which case, without passing a formatter, only ISO-8601 values (such as PnDTnHnMn.nS) should be parsable by default.
+
+And, of course, people will always disagree about which units are used so often that they deserve their own methods, as oppose to `Duration.parse(config.getString("timeout"))`.
    
 ### Why doesn't Optional Config not implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
 
