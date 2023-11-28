@@ -1,6 +1,6 @@
 Frequently Asked Questions
 ==========================
-
+- [Why not simply use Config.hasPathOrNull and Config.getIsNull?](#Why-not-simply-use-Config.hasPathOrNull-and-Config.getIsNull)
 - [Did you know the Typesafe Config is no longer being maintained](#Did-you-know-the-Typesafe-Config-is-no-longer-being-maintained)
 
 ### Why not simply use [Config.hasPathOrNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#hasPathOrNull-java.lang.String-) and [Config.getIsNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getIsNull-java.lang.String-)?
