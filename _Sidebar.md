@@ -1,1 +1,1 @@
-* [[About|About]]
+* [[About|Home]]
