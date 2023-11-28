@@ -1,6 +1,6 @@
 Overview
 ========
-Typesafe Config is one of the more popular configuration libraries for JVM languages. The authors of Typesafe Config take an opinionated view on the handling of <a href="https://github.com/lightbend/config#how-to-handle-defaults" _target="blank">default properties</a>:
+Typesafe Config is one of the more popular configuration libraries for JVM languages. The authors of Typesafe Config take an opinionated view on the handling of [default properties](https://github.com/lightbend/config#how-to-handle-defaults):
 
 <pre><i>Many other configuration APIs allow you to provide a default to the getter methods, like this:
 
@@ -26,6 +26,6 @@ While this is generally applicable to _default_ values, it does not address scen
 
 For instance, consider a directory copy utility capable of filtering on file extensions. The utility would be expected to transfer all files indiscriminately if no file extensions are specified. Without native capability to handle optional properties, developers would have to resort to writing cumbersome boilerplate code or use special placeholder value to indicate _no filter_.
 
-See issues <a href="https://github.com/lightbend/config/issues/282" _target="blank">186</a>, <a href="https://github.com/lightbend/config/issues/282" _target="blank">282</a>, <a href="https://github.com/lightbend/config/issues/286" _target="blank">286</a>, <a href="https://github.com/lightbend/config/issues/110" _target="blank">110</a>, <a href="https://github.com/lightbend/config/issues/440" _target="blank">440</a> for historical discussion.
+See issues [186](https://github.com/lightbend/config/issues/282), [282](https://github.com/lightbend/config/issues/282), [286](https://github.com/lightbend/config/issues/286), [110](https://github.com/lightbend/config/issues/110), [440](https://github.com/lightbend/config/issues/440) for historical discussion.
 
 This project is a companion to Typesafe Config, allowing users a more convenient way to handle _optional_ properties and providing a number of additional enhancements.
