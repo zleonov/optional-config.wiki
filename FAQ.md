@@ -39,7 +39,7 @@ So this did give me pause when I started writing this library.
 
 In the end it was clear that `ConfigBeanFactory` did not provide enough functionality.
 
-Just as an example, even though I believe there is an existing PR, it still throws an exception if a property is set to a `null` value. Which partly defeats the point of having optional values.
+Just as an example, even though I believe there is an existing PR, `ConfigBeanFactory` still throws an exception if a property is set to a `null` value. Which partly defeats the point of having optional values.
 
 ### Did you know the Typesafe Config is no longer being maintained?
 
