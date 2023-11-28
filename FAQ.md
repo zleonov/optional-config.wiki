@@ -21,7 +21,7 @@ In generally it stems from my philosophy that methods such as [Config.getDuratio
 
 I also not sure about the utility of such methods as opposed to just parsing the string value. Of course, people will always disagree about which units are used so often that they deserve their own methods.
    
-### Why doesn't Optional Config not implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
+### Why doesn't Optional Config implement the [Config](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html) interface?
 
 I thought about this, but it would be highly prohibitive.
 
