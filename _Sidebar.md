@@ -1,6 +1,6 @@
 * [[Overview|Home]]
 * [[Details|Project Information]]
-    * [[Requirements|requirements]]
+    * [[Requirements|Project Information#requirements]]
     * [[Specifications|]]
     * [[Additional functionality|]]
 * [[FAQ|FAQ]]
