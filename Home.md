@@ -82,7 +82,7 @@ The table below compares and contrasts this class to the Config class from Types
     <td>getXXXXList</td><td>Missing value</td><td>Exception</td><td>On/Off</td><td>Exception</td>
 </tr>
 <tr>
-    <td>getOptionalXXXX</td><td>Valid value</td><td>N/A</td><td>On/Off</td><td>Returns an {@code Optional containing the value</td>
+    <td>getOptionalXXXX</td><td>Valid value</td><td>N/A</td><td>On/Off</td><td>Returns an Optional containing the value</td>
 </tr>
 <tr>
     <td>getOptionalXXXX</td><td>Null value</td><td>N/A</td><td>On/Off</td><td>Returns Optional.empty()</td>
