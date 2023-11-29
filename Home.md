@@ -30,15 +30,6 @@ See issues [186](https://github.com/lightbend/config/issues/282), [282](https://
 
 This project is a companion to Typesafe Config, allowing users a more convenient way to handle _optional_ properties and providing a number of additional enhancements.
 
-Requirements
-============
-- Create `getOptionalXXXX` and `getOptionalXXXXList` methods analogous to their `getXXXX` and `getXXXXList` counterparts
-- Handle missing properties
-- Handle `null` values (including in lists)
-- Raise identical exceptions as Typesafe Config
-- No dependencies (other than Typesafe Config)
-- Java 8 compatible
-
 Specifications
 ==============
 
