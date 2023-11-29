@@ -30,8 +30,8 @@ See issues [186](https://github.com/lightbend/config/issues/282), [282](https://
 
 This project is a companion to Typesafe Config, allowing users a more convenient way to handle _optional_ properties and providing a number of additional enhancements.
 
-Specifications
-==============
+Project specifications
+======================
 
 The table below compares and contrasts this class to the Config class from Typesafe Config:
 
