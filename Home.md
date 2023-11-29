@@ -35,86 +35,31 @@ Project specifications
 
 The table below compares and contrasts this class to the Config class from Typesafe Config:
 
-<table>
-<tr>
-    <th>Method</th><th>Property value</th><th>Config result</th><th>Strict mode</th><th>OptionalConfig result</th>
-</tr>
-<tr>
-    <td>getXXXX</td><td>Valid value</td><td>Returns the property value</td><td>On/Off</td><td>Returns the property value</td>
-</tr>
-<tr>
-    <td>getXXXX</td><td>Null value</td><td>Exception</td><td>Off</td><td>Returns null</td>
-</tr>
-<tr>
-    <td>getXXXX</td><td>Null value</td><td>Exception</td><td>On</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXX</td><td>Invalid value</td><td>Exception</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXX</td><td>Missing property</td><td>Exception</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXX</td><td>Missing value</td><td>Exception</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Valid list (no null values)</td><td>Returns the list of values</td><td>On/Off</td><td>Returns the list of values</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Valid list (contains null values)</td><td>Exception</td><td>Off</td><td>Returns the list of values (including nulls)</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Valid list (contains null values)</td><td>Exception</td><td>On</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Null list</td><td>Exception</td><td>Off</td><td>Returns null</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Null list</td><td>Exception</td><td>On</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Invalid list</td><td>Exception</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Missing property</td><td>Exception</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getXXXXList</td><td>Missing value</td><td>Exception</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getOptionalXXXX</td><td>Valid value</td><td>N/A</td><td>On/Off</td><td>Returns an Optional containing the value</td>
-</tr>
-<tr>
-    <td>getOptionalXXXX</td><td>Null value</td><td>N/A</td><td>On/Off</td><td>Returns Optional.empty()</td>
-</tr>
-<tr>
-    <td>getOptionalXXXX</td><td>Missing property</td><td>N/A</td><td>On/Off</td><td>Returns Optional.empty()</td>
-</tr>
-<tr>
-    <td>getOptionalXXXX</td><td>Invalid value</td><td>N/A</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getOptionalXXXX</td><td>Missing value</td><td>N/A</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-    <td>getOptionalXXXXList</td><td>Valid list (no null values)</td><td>N/A</td><td>On/Off</td><td>Returns an Optional containing the list of values</td>
-</tr>
-<tr>
-     <td>getOptionalXXXXList</td><td>Valid list (contains null values)</td><td>N/A</td><td>Off</td><td>Returns an Optional containing the list of values (including nulls)</td>
-</tr>
-<tr>
-     <td>getOptionalXXXXList</td><td>Valid list (contains null values)</td><td>N/A</td><td>On</td><td>Exception</td>
-</tr>
-<tr>
-     <td>getOptionalXXXXList</td><td>Null list</td><td>N/A</td><td>On/Off</td><td>Returns Optional.empty()</td>
-</tr>
-<tr>
-     <td>getOptionalXXXXList</td><td>Missing property</td><td>N/A</td><td>On/Off</td><td>Returns Optional.empty()</td>
-</tr>
-<tr>
-     <td>getOptionalXXXXList</td><td>Invalid list</td><td>N/A</td><td>On/Off</td><td>Exception</td>
-</tr>
-<tr>
-     <td>getOptionalXXXXList</td><td>Missing value</td><td>N/A</td><td>On/Off</td><td>Exception</td>
-</tr>
-</table>
+| Method              | Property value                    | `Config` result              | Strict mode | `OptionalConfig` result                                             |
+|---------------------|-----------------------------------|------------------------------|-------------|---------------------------------------------------------------------|
+| getXXXX             | Valid value                       | Returns the property value   | On/Off      | Returns the property value                                          |
+| getXXXX             | Null value                        | Exception                    | Off         | Returns null                                                        |
+| getXXXX             | Null value                        | Exception                    | On          | Exception                                                           |
+| getXXXX             | Invalid value                     | Exception                    | On/Off      | Exception                                                           |
+| getXXXX             | Missing property                  | Exception                    | On/Off      | Exception                                                           |
+| getXXXX             | Missing value                     | Exception                    | On/Off      | Exception                                                           |
+| getXXXXList         | Valid list (no null values)       | Returns the list of values   | On/Off      | Returns the list of values                                          |
+| getXXXXList         | Valid list (contains null values) | Exception                    | Off         | Returns the list of values (including nulls)                        |
+| getXXXXList         | Valid list (contains null values) | Exception                    | On          | Exception                                                           |
+| getXXXXList         | Null list                         | Exception                    | Off         | Returns null                                                        |
+| getXXXXList         | Null list                         | Exception                    | On          | Exception                                                           |
+| getXXXXList         | Invalid list                      | Exception                    | On/Off      | Exception                                                           |
+| getXXXXList         | Missing property                  | Exception                    | On/Off      | Exception                                                           |
+| getXXXXList         | Missing value                     | Exception                    | On/Off      | Exception                                                           |
+| getOptionalXXXX     | Valid value                       | N/A                          | On/Off      | Returns an `Optional` containing the value                          |
+| getOptionalXXXX     | Null value                        | N/A                          | On/Off      | Returns `Optional.empty()`                                          |
+| getOptionalXXXX     | Missing property                  | N/A                          | On/Off      | Returns `Optional.empty()`                                          |
+| getOptionalXXXX     | Invalid value                     | N/A                          | On/Off      | Exception                                                           |
+| getOptionalXXXX     | Missing value                     | N/A                          | On/Off      | Exception                                                           |
+| getOptionalXXXXList | Valid list (no null values)       | N/A                          | On/Off      | Returns an Optional containing the list of values                   |
+| getOptionalXXXXList | Valid list (contains null values) | N/A                          | Off         | Returns an Optional containing the list of values (including nulls) |
+| getOptionalXXXXList | Valid list (contains null values) | N/A                          | On          | Exception                                                           |
+| getOptionalXXXXList | Null list                         | N/A                          | On/Off      | Returns `Optional.empty()`                                          |
+| getOptionalXXXXList | Missing property                  | N/A                          | On/Off      | Returns `Optional.empty()`                                          |
+| getOptionalXXXXList | Invalid list                      | N/A                          | On/Off      | Exception                                                           |
+| getOptionalXXXXList | Missing value                     | N/A                          | On/Off      | Exception                                                           |
