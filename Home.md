@@ -1,6 +1,8 @@
 Overview
 ========
-Typesafe Config is one of the more popular configuration libraries for JVM languages. The authors of Typesafe Config take an opinionated view on the handling of [default properties](https://github.com/lightbend/config#how-to-handle-defaults):
+[Typesafe Config](https://github.com/lightbend/config) is one of the more popular configuration libraries for JVM languages. Unfortunately it doesn't offer a convenient way to handle optional properties.
+
+The authors of Typesafe Config take an opinionated view on the handling of [default properties](https://github.com/lightbend/config#how-to-handle-defaults):
 
 <pre><i>Many other configuration APIs allow you to provide a default to the getter methods, like this:
 
@@ -28,10 +30,24 @@ For instance, consider a directory copy utility capable of filtering on file ext
 
 See issues [186](https://github.com/lightbend/config/issues/282), [282](https://github.com/lightbend/config/issues/282), [286](https://github.com/lightbend/config/issues/286), [110](https://github.com/lightbend/config/issues/110), [440](https://github.com/lightbend/config/issues/440) for historical discussion.
 
-This project is a companion to Typesafe Config, allowing users a more convenient way to handle _optional_ properties and providing a number of additional enhancements.
+Typesafe Config authors do offer some suggestions for dealing with optional properties:
+
+<pre><i>
+If you want to allow a setting to be missing from `application.conf` in a particular case, then here are some options:
+
+ 1. Set it in a `reference.conf` included in your library or application jar, so there's a default value.
+ 2. Use the `Config.hasPath()` method to check in advance whether the path exists (rather than checking for `null`/`None` after as you might in other APIs).
+ 3. Catch and handle `ConfigException.Missing`. NOTE: using an exception for control flow like this is much slower than using `Config.hasPath()`; the JVM has to do a lot of work to throw an exception.
+ 4. In your initialization code, generate a `Config` with your defaults in it (using something like `ConfigFactory.parseMap()`) then fold that default config into your loaded config using `withFallback()`, and use the combined config in your program. "Inlining" your reference config in the code like this is probably less convenient than using a `reference.conf` file, but there may be reasons to do it.
+ 5. Use `Config.root()` to get the `ConfigObject` for the `Config`; `ConfigObject` implements `java.util.Map<String,?>` and the `get()` method on `Map` returns null for missing keys. See the API docs for more detail on `Config` vs. `ConfigObject`.
+ 6. Set the setting to `null` in `reference.conf`, then use `Config.getIsNull` and `Config.hasPathOrNull` to handle `null` in a special way while still throwing an exception if the setting is entirely absent.
+</pre></i>
+
+However, none of these options provide the functionality to support optional properties as a top-tier feature.
 
 Project specifications
 ======================
+This project is a companion to Typesafe Config, designed to allow users a more convenient and elegant way to handle _optional_ properties.
 
 The table below compares and contrasts this class to the Config class from Typesafe Config:
 
