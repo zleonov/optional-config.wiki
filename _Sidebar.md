@@ -1,7 +1,6 @@
 * [[About|Home]]
     * [[Overview|Home#overview]]
-    * [[Requirements|Home#requirements]]
-    * [[Specifications|Home#specifications]]
+    * [[Project Specifications|Home#specifications]]
 * [[API Examples|API Examples]]
     * [[Sample configuration|API Examples#sample-configuration]]
     * [[Getting started|API Examples#getting-started]]
