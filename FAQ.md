@@ -46,8 +46,8 @@ So, this did give me pause when I started writing this library. In the end it wa
 
 As an example, `ConfigBeanFactory` (even though I believe there is an existing PR for this) still throws an exception if a property is set to a `null`. Which partly defeats the point of having optional properties.
 
-### What is the utility of allowing `null` values in list properties?
-Good question. Outside of storing test data for unit tests there is probably little utility in allowing `null` values in properties referencing lists of values. And this is one of those questions where it's not clear if the utility of the feature outweighs the users' ability to accidentally shoot themselves in the foot.
+### What is the utility of allowing `null` values in lists?
+Good question. Outside of storing test data for unit tests there is probably little utility in allowing `null` values in properties referencing lists of values. And this is one of those questions where it's not clear if the utility of the feature outweighs a user's ability to accidentally shoot themselves in the foot.
 
 But that's why in order to process `null` values you have to explicitly call `OptionalConfig.setStrictMode(false)`.
 
