@@ -52,8 +52,8 @@ Refer to the project [[specifications|Home#specifications]] for more details.
 ### Additional functionality
 | Method | Functionality |
 | ------------- | ------------- |
-| getShort(String)getOptionalShort(String)<br />getShortList(String)<br />getOptionalShortList(String)</td>  | Offering methods which operate on properties referencing <code>Short</code> values (for completeness). These methods behave similarly to their <code>Integer</code> and <code>Long</code> counterparts. |
+| getShort(String)getOptionalShort(String)<br />getShortList(String)<br />getOptionalShortList(String)</td> | Offering methods which operate on properties referencing <code>Short</code> values (for completeness). These methods behave similarly to their <code>Integer</code> and <code>Long</code> counterparts. |
 | getPath(String)<br />getOptionalPath(String)<br />getPathList(String)<br />getOptionalPathList(String) | Offering methods which operate on properties referencing <code>Path</code> values. A valid <code>java.nio.file.Path</code> may refer to an existing file or a directory or may not exist on the filesystem. |
-| getFile(String, LinkOption...)<br />getOptionalFile(String, LinkOption...)<br />getFileList(String, LinkOption...)<br />getOptionalFileList(String, LinkOption...) | Offering methods which operate on properties referencing existing file paths. These methods will throw exceptions if the referenced files do not exist on the filesystem. |
+| getFile(String, LinkOption...)<br />getOptionalFile(String, LinkOption...)<br />getFileList(String, LinkOption...)<br />getOptionalFileList(String, LinkOption...) | Offering methods which operate on properties referencing existing files. These methods will throw exceptions if the referenced files do not exist on the filesystem. |
 | getDirectory(String, LinkOption...)<br />getOptionalDirectory(String, LinkOption...)<br />getDirectoryList(String, LinkOption...)<br />getOptionalDirectoryList(String, LinkOption...) | Offering methods which operate on properties referencing existing directories. These methods will throw exceptions if the referenced directories do not exist on the filesystem. |
 
