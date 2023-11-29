@@ -1,4 +1,4 @@
-* [[_Overview_|Home]]
+* [[Overview|Home]]
 * [[Details|Project Information]]
     * [[Requirements|Project Information#requirements]]
     * [[Specifications|Project Information#specifications]]
