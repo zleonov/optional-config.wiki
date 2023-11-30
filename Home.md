@@ -79,3 +79,5 @@ The table below compares and contrasts this class to the Config class from Types
 | getOptionalXXXXList | Missing property                  | N/A                          | On/Off      | Returns `Optional.empty()`                                          |
 | getOptionalXXXXList | Invalid list                      | N/A                          | On/Off      | Exception                                                           |
 | getOptionalXXXXList | Missing value                     | N/A                          | On/Off      | Exception                                                           |
+
+Note that the `getEnumList` method is re-implemented as `getEnumSet` by Optional Config.
