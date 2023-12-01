@@ -49,10 +49,3 @@ System.out.println(conf.getString("database.timeout")); // prints null
 ```
 
 Refer to the project [[specifications|Home#specifications]] for more details.
-### Additional functionality
-| Method                                                                                     | Functionality                                                                                                                                                                         |
-|--------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| getShort<br />getOptionalShort<br />getShortList<br />getOptionalShortList                 | Offering methods which operate on properties referencing `Short` values (for completeness). These methods behave similarly to their Integer and Long counterparts.                    |
-| getPath<br />getOptionalPath<br />getPathList<br />getOptionalPathList                     | Offering methods which operate on properties referencing `Path` values. A valid `java.nio.file.Path` may refer to an existing file or a directory or may not exist on the filesystem. |
-| getFile<br />getOptionalFile<br />getFileList<br />getOptionalFileList                     | Offering methods which operate on properties referencing existing files. These methods will throw exceptions if the referenced files do not exist on the filesystem.                  |
-| getDirectory<br />getOptionalDirectory<br />getDirectoryList<br />getOptionalDirectoryList | Offering methods which operate on properties referencing existing directories. These methods will throw exceptions if the referenced directories do not exist on the filesystem.      |
