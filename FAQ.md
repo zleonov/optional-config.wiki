@@ -51,10 +51,35 @@ Good question. Outside of storing test data for unit tests there is probably lit
 
 But that's why in order to process `null` values you have to explicitly call `OptionalConfig.setStrictMode(false)`.
 
+### Why did you re-implement `getEnumList` as `getEnumSet`?
+The main use case for a collection of enum elements is to represent a bitmask in a Java idiomatic way. A `Set` implementation for use with enum types is so ubiquitous in Java, it seems hard to imagine a use case where you actually want duplicate enum elements in a list. In this case I'd rather be more specific than less.
+
+### What about implementing an analogous [checkValid](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#checkValid-com.typesafe.config.Config-java.lang.String...-) method?
+The purpose of the `Config.checkValid` method is to _fail-fast_ with a complete list of missing or incorrect properties as opposed to failing one by one downstream.
+
+Unfortunately, correctly implementing this functionality is a losing proportion. To implement this method correctly you need a full-blown schema validator which doesn't exist for Typesafe Config or the informal HOCON specification.
+
+Consider a property with an enum value `weekday = MON` which is referencing an `enum Day { SUNDAY, MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY }`. There is no way for the validation method to know that the correct property should be `weekday = MONDAY`. What about an `Integer` value that cannot be negative? And so forth.
+
+This is further complicated by supporting optional properties. You would have to implement some kind of `TypeToken` functionality to overcome Java's type erasure (In Java there is no way to know that an Option<**String**> is different from an Optional<**Integer**> at runtime).
+
+The best this method can do is validate whether or not the required properties exist. It can never ensure the correctness of a domain-specific configuration. In the end this functionality doesn't pull its own weight, it's always optional since you are guaranteed to _fail-later_ soon enough.
+
+Of course, it's easy enough for developers to create a validation method on top of `OptionalConfig` for their specific domain.
+
+### What about automatically populating a bean class from an `OptionalConfig` like `ConfigBeanFactory.create`?
+I think this may be a feature request. I am thinking of implementing this for the next version.
+
+But again, I have serious doubts of the utility of this functionality, given the pattern in which `OptionalConfig` can be used. Consider the `OptionalConfig.at` method which allows users to view any nested configuration object as standalone `OptionalConfig`.
+
+I am just not sure I see a lot of difference between ```final String firstName = conf.getString("first.name")``` vs. ```final String firstName = person.getFirstName()```.
+
+To implement this feature correctly, without a third party library like [Apache Commons BeanUtils](https://commons.apache.org/proper/commons-beanutils), would require quite a lot of effort.
+
 ### Did you know Typesafe Config is no longer maintained?
 
 Yes. Or rather, that's not exactly true. Lightbend has indicated that they consider the project feature complete, and don't plan to make further changes, save for severe bugs or required updates when new Java versions are published.
 
-There is talk about creating a [community fork](https://github.com/lightbend/config/issues/789).
+There is also talk of creating a [community fork](https://github.com/lightbend/config/issues/789).
 
 But this is still one of the best (imho), and widely used configuration libraries for the JVM.
