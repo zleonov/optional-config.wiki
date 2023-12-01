@@ -5,7 +5,10 @@ Frequently Asked Questions
 - [Why does Optional Config not implement all the getXXXX methods from the Config class? For example getDuration?](#why-does-optional-config-not-implement-all-the-getxxxx-methods-from-the-config-class-for-example-getduration)
 - [Why doesn't the OptionalConfig class implement the Config interface?](#why-doesnt-the-optionalconfig-class-implement-the-config-interface)
 - [What about using ConfigBeanFactory with the Optional annotation?](#what-about-using-configbeanfactory-with-the-optional-annotation)
-- [What is the utility of allowing null values in list properties](#what-is-the-utility-of-allowing-null-values-in-list-properties)
+- [What is the utility of allowing null values in lists?](#what-is-the-utility-of-allowing-null-values-in-lists)
+- [Why did you re-implement getEnumList as getEnumSet?](#why-did-you-re-implement-getenumlist-as-getenumset)
+- [What about implementing an analogous Config.checkValid method?](https://github.com/zleonov/optional-config/wiki/FAQ/_edit#what-about-implementing-an-analogous-configcheckvalid-method)
+- [What about automatically populating a bean class from an OptionalConfig like ConfigBeanFactory.create?](#what-about-automatically-populating-a-bean-class-from-an-optionalconfig-like-configbeanfactorycreate)
 - [Did you know Typesafe Config is no longer maintained?](#did-you-know-typesafe-config-is-no-longer-maintained)
 
 ### Why not simply use [Config.hasPathOrNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#hasPathOrNull-java.lang.String-) and [Config.getIsNull](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#getIsNull-java.lang.String-)?
@@ -54,7 +57,7 @@ But that's why in order to process `null` values you have to explicitly call `Op
 ### Why did you re-implement `getEnumList` as `getEnumSet`?
 The main use case for a collection of enum elements is to represent a bitmask in a Java idiomatic way. A `Set` implementation for use with enum types is so ubiquitous in Java, it seems hard to imagine a use case where you actually want duplicate enum elements in a list. In this case I'd rather be more specific than less.
 
-### What about implementing an analogous [checkValid](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#checkValid-com.typesafe.config.Config-java.lang.String...-) method?
+### What about implementing an analogous [Config.checkValid](https://lightbend.github.io/config/latest/api/com/typesafe/config/Config.html#checkValid-com.typesafe.config.Config-java.lang.String...-) method?
 The purpose of the `Config.checkValid` method is to _fail-fast_ with a complete list of missing or incorrect properties as opposed to failing one by one downstream.
 
 Unfortunately, correctly implementing this functionality is a losing proportion. To implement this method correctly you need a full-blown schema validator which doesn't exist for Typesafe Config or the informal HOCON specification.
