@@ -47,7 +47,7 @@ However, none of these options provide the functionality to support optional pro
 
 Project specifications
 ======================
-This project is a companion to Typesafe Config, designed to allow users a more convenient and elegant way to handle _optional_ properties.
+This project is a companion to Typesafe Config, designed to allow users a more convenient and elegant way to handle _optional_ properties. Jave 8 or higher is required.
 
 The table below compares and contrasts this class to the Config class from Typesafe Config:
 
