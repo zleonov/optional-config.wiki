@@ -71,11 +71,11 @@ The best this method can do is validate whether or not the required properties e
 Of course, it's easy enough for developers to create a validation method on top of `OptionalConfig` for their specific domain.
 
 ### What about automatically populating a bean class from an `OptionalConfig` like `ConfigBeanFactory.create`?
-I think this may be a feature request. I am thinking of implementing this for the next version.
+I think this may be a feature request. I am considering if implementing this for the next version is a good idea.
 
-But again, I have serious doubts of the utility of this functionality, given the pattern in which `OptionalConfig` can be used. Consider the `OptionalConfig.at` method which allows users to view any nested configuration object as standalone `OptionalConfig`.
+But again, I have serious doubts of the utility of this functionality, given the pattern in which `OptionalConfig` can be used. I generally dislike <i>automagical</i> functionality. In my experience automatic deserialization of bean classes is an overused pattern. Consider the `OptionalConfig.getConfig` and `OptionalConfig.getOptionalConfig` methods which allows users to view any nested configuration object as standalone `OptionalConfig`s.
 
-I am just not sure I see a lot of difference between ```final String firstName = conf.getString("first.name")``` vs. ```final String firstName = person.getFirstName()```.
+For simple configurations I am just not sure I see a lot of difference between `final String firstName = conf.getString("first.name")` vs. `final String firstName = person.getFirstName()`.
 
 To implement this feature correctly, without a third party library like [Apache Commons BeanUtils](https://commons.apache.org/proper/commons-beanutils), would require quite a lot of effort.
 
