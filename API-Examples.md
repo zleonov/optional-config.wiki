@@ -1,7 +1,6 @@
-# API Examples
 This document is a short introduction into the basic use cases of Optional Config. It assumes basic familiarity with [Typesafe Config](https://github.com/lightbend/config).
 
-### Sample configuration
+# Sample configuration
 Consider the following simple configuration that defines properties related to an SQL database. Let's assume it is stored in `application.conf` on the classpath:
 ```
 database {
@@ -14,14 +13,14 @@ database {
 }
 ```
 
-### Getting started
+# Getting started
 An instance of `OptionalConfig` can be constructed by passing a `Config` object to the `OptionalConfig.from` method:
 ```Java
 final Config config = ConfigFactory.load();
 final OptionalConfig conf = OptionalConfig.from(config);
 ```
 
-### Accessing properties
+# Accessing properties
 Assuming we have some constant fields for our optional properties:
 ```java
 private static final long CONNECT_TIMEOUT = 60000;
@@ -40,7 +39,7 @@ final int    port           = conf.getOptionalInteger("database.port").orElse(DE
 final long   connectTimeout = conf.getOptionalLong("database.timeout").orElse(CONNECT_TIMEOUT);
 ```
 
-### Strict mode
+# Strict mode
 Strict mode determines how `null` values are handled. By default strict mode is set to `true` which means `null` values will result in exceptions (except for the explicit `getOptional` methods). When strict mode is set to `false`, `null` values are permissible in both property values and list elements. Since `OptionalConfig` instances are immutable, calling `setStrictMode` returns an immutable copy of the current `OptionalConfig` with the specified strict mode setting.
 
 ```Java

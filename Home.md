@@ -49,6 +49,8 @@ Project specifications
 ======================
 This project is a companion to Typesafe Config, designed to allow users a more convenient and elegant way to handle _optional_ properties.
 
+- Java 8 or higher is required.
+
 The table below compares and contrasts this class to the Config class from Typesafe Config:
 
 | Method              | Property value                    | `Config` result              | Strict mode | `OptionalConfig` result                                             |
